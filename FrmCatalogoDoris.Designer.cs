@@ -633,7 +633,7 @@
             Controls.Add(pnlSideBar);
             Controls.Add(label1);
             Name = "FrmCatalogoDoris";
-            Text = "FrmCatalogo";
+            Text = "Catálogo para el Asesor de Inventario";
             pnlSideBar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             pnlKpiTotal.ResumeLayout(false);
