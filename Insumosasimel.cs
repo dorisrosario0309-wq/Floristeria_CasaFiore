@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace CasaFiore
 {
-    public partial class FrmCheckoutAismel : Form
+    public partial class Insumosasimel : Form
     {
-        public FrmCheckoutAismel()
+        public Insumosasimel()
         {
             InitializeComponent();
         }

@@ -14,5 +14,10 @@ namespace CasaFiore
         {
             InitializeComponent();
         }
+
+        private void FrmCatalogoDoris_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
