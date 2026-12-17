@@ -30,6 +30,7 @@
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             label1 = new Label();
             pnlSideBar = new Panel();
@@ -42,26 +43,30 @@
             btnNavInicio = new Button();
             picLogo = new PictureBox();
             pnlKpiTotal = new Panel();
-            label2 = new Label();
+            lblTotalArreglos = new Label();
             pnlKpiStockBajo = new Panel();
-            label3 = new Label();
+            lblStockCritico = new Label();
             pnlKpiValor = new Panel();
-            label4 = new Label();
+            lblValorCatalogo = new Label();
             panel1 = new Panel();
             panel2 = new Panel();
+            label2 = new Label();
+            picPreview = new PictureBox();
+            txtRutaImagen = new TextBox();
+            lblImagenProducto = new Label();
             btnLimpiar = new Button();
             btnEliminar = new Button();
             btnBuscar = new Button();
             panel3 = new Panel();
             btnAgregar = new Button();
-            textBox4 = new TextBox();
-            textBox3 = new TextBox();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
-            txtStock = new Label();
-            txtPrecio = new Label();
-            txtNombre = new Label();
-            txtCodigo = new Label();
+            txtStock = new TextBox();
+            txtPrecio = new TextBox();
+            txtNombre = new TextBox();
+            txtCodigo = new TextBox();
+            lblStock = new Label();
+            lblPrecio = new Label();
+            lblNombre = new Label();
+            lblCodigo = new Label();
             label5 = new Label();
             label6 = new Label();
             dgvProductos = new DataGridView();
@@ -69,18 +74,16 @@
             colNombre = new DataGridViewTextBoxColumn();
             colPrecio = new DataGridViewTextBoxColumn();
             colStock = new DataGridViewTextBoxColumn();
-            lblTotalProductos = new Label();
-            label7 = new Label();
-            lblValorTotalInventario = new Label();
-            label8 = new Label();
+            colImagen = new DataGridViewImageColumn();
             label9 = new Label();
-            listBox1 = new ListBox();
+            lstStockBajo = new ListBox();
             pnlSideBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             pnlKpiTotal.SuspendLayout();
             pnlKpiStockBajo.SuspendLayout();
             pnlKpiValor.SuspendLayout();
             panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picPreview).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).BeginInit();
             SuspendLayout();
             // 
@@ -147,6 +150,7 @@
             btnNavClientes.TextAlign = ContentAlignment.MiddleLeft;
             btnNavClientes.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnNavClientes.UseVisualStyleBackColor = true;
+            btnNavClientes.Click += btnNavClientes_Click;
             // 
             // btnNavInventario
             // 
@@ -254,67 +258,67 @@
             // 
             pnlKpiTotal.BackColor = Color.FromArgb(244, 217, 216);
             pnlKpiTotal.BorderStyle = BorderStyle.FixedSingle;
-            pnlKpiTotal.Controls.Add(label2);
+            pnlKpiTotal.Controls.Add(lblTotalArreglos);
             pnlKpiTotal.Location = new Point(240, 13);
             pnlKpiTotal.Name = "pnlKpiTotal";
             pnlKpiTotal.Size = new Size(193, 25);
             pnlKpiTotal.TabIndex = 3;
             // 
-            // label2
+            // lblTotalArreglos
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.FromArgb(30, 28, 26);
-            label2.Location = new Point(3, 1);
-            label2.Name = "label2";
-            label2.Size = new Size(125, 20);
-            label2.TabIndex = 0;
-            label2.Text = "Total Arreglos: 0";
-            label2.TextAlign = ContentAlignment.MiddleLeft;
+            lblTotalArreglos.AutoSize = true;
+            lblTotalArreglos.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalArreglos.ForeColor = Color.FromArgb(30, 28, 26);
+            lblTotalArreglos.Location = new Point(3, 1);
+            lblTotalArreglos.Name = "lblTotalArreglos";
+            lblTotalArreglos.Size = new Size(125, 20);
+            lblTotalArreglos.TabIndex = 0;
+            lblTotalArreglos.Text = "Total Arreglos: 0";
+            lblTotalArreglos.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlKpiStockBajo
             // 
             pnlKpiStockBajo.BackColor = Color.FromArgb(244, 217, 216);
             pnlKpiStockBajo.BorderStyle = BorderStyle.FixedSingle;
-            pnlKpiStockBajo.Controls.Add(label3);
+            pnlKpiStockBajo.Controls.Add(lblStockCritico);
             pnlKpiStockBajo.Location = new Point(439, 13);
             pnlKpiStockBajo.Name = "pnlKpiStockBajo";
             pnlKpiStockBajo.Size = new Size(193, 25);
             pnlKpiStockBajo.TabIndex = 4;
             // 
-            // label3
+            // lblStockCritico
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.ForeColor = Color.FromArgb(30, 28, 26);
-            label3.Location = new Point(3, 1);
-            label3.Name = "label3";
-            label3.Size = new Size(113, 20);
-            label3.TabIndex = 1;
-            label3.Text = "Stock Crítico: 0";
-            label3.TextAlign = ContentAlignment.MiddleLeft;
+            lblStockCritico.AutoSize = true;
+            lblStockCritico.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStockCritico.ForeColor = Color.FromArgb(30, 28, 26);
+            lblStockCritico.Location = new Point(3, 1);
+            lblStockCritico.Name = "lblStockCritico";
+            lblStockCritico.Size = new Size(113, 20);
+            lblStockCritico.TabIndex = 1;
+            lblStockCritico.Text = "Stock Crítico: 0";
+            lblStockCritico.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // pnlKpiValor
             // 
             pnlKpiValor.BackColor = Color.FromArgb(244, 217, 216);
             pnlKpiValor.BorderStyle = BorderStyle.FixedSingle;
-            pnlKpiValor.Controls.Add(label4);
+            pnlKpiValor.Controls.Add(lblValorCatalogo);
             pnlKpiValor.Location = new Point(638, 13);
             pnlKpiValor.Name = "pnlKpiValor";
             pnlKpiValor.Size = new Size(193, 25);
             pnlKpiValor.TabIndex = 4;
             // 
-            // label4
+            // lblValorCatalogo
             // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.ForeColor = Color.FromArgb(30, 28, 26);
-            label4.Location = new Point(3, 1);
-            label4.Name = "label4";
-            label4.Size = new Size(159, 20);
-            label4.TabIndex = 2;
-            label4.Text = "Valor Catálogo: $0.00";
-            label4.TextAlign = ContentAlignment.MiddleLeft;
+            lblValorCatalogo.AutoSize = true;
+            lblValorCatalogo.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblValorCatalogo.ForeColor = Color.FromArgb(30, 28, 26);
+            lblValorCatalogo.Location = new Point(3, 1);
+            lblValorCatalogo.Name = "lblValorCatalogo";
+            lblValorCatalogo.Size = new Size(159, 20);
+            lblValorCatalogo.TabIndex = 2;
+            lblValorCatalogo.Text = "Valor Catálogo: $0.00";
+            lblValorCatalogo.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // panel1
             // 
@@ -328,30 +332,71 @@
             // 
             panel2.BackColor = Color.FromArgb(244, 217, 216);
             panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(label2);
+            panel2.Controls.Add(picPreview);
+            panel2.Controls.Add(txtRutaImagen);
+            panel2.Controls.Add(lblImagenProducto);
             panel2.Controls.Add(btnLimpiar);
             panel2.Controls.Add(btnEliminar);
             panel2.Controls.Add(btnBuscar);
             panel2.Controls.Add(panel3);
             panel2.Controls.Add(btnAgregar);
-            panel2.Controls.Add(textBox4);
-            panel2.Controls.Add(textBox3);
-            panel2.Controls.Add(textBox2);
-            panel2.Controls.Add(textBox1);
             panel2.Controls.Add(txtStock);
             panel2.Controls.Add(txtPrecio);
             panel2.Controls.Add(txtNombre);
             panel2.Controls.Add(txtCodigo);
+            panel2.Controls.Add(lblStock);
+            panel2.Controls.Add(lblPrecio);
+            panel2.Controls.Add(lblNombre);
+            panel2.Controls.Add(lblCodigo);
             panel2.Controls.Add(label5);
             panel2.Location = new Point(235, 95);
             panel2.Name = "panel2";
-            panel2.Size = new Size(296, 433);
+            panel2.Size = new Size(296, 449);
             panel2.TabIndex = 6;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.Location = new Point(14, 226);
+            label2.Name = "label2";
+            label2.Size = new Size(43, 16);
+            label2.TabIndex = 16;
+            label2.Text = "Vista:";
+            // 
+            // picPreview
+            // 
+            picPreview.Location = new Point(88, 226);
+            picPreview.Name = "picPreview";
+            picPreview.Size = new Size(178, 35);
+            picPreview.SizeMode = PictureBoxSizeMode.Zoom;
+            picPreview.TabIndex = 15;
+            picPreview.TabStop = false;
+            // 
+            // txtRutaImagen
+            // 
+            txtRutaImagen.Location = new Point(92, 178);
+            txtRutaImagen.Name = "txtRutaImagen";
+            txtRutaImagen.PlaceholderText = "https://...";
+            txtRutaImagen.Size = new Size(179, 27);
+            txtRutaImagen.TabIndex = 14;
+            // 
+            // lblImagenProducto
+            // 
+            lblImagenProducto.AutoSize = true;
+            lblImagenProducto.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblImagenProducto.Location = new Point(14, 182);
+            lblImagenProducto.Name = "lblImagenProducto";
+            lblImagenProducto.Size = new Size(58, 16);
+            lblImagenProducto.TabIndex = 13;
+            lblImagenProducto.Text = "Imagen:";
             // 
             // btnLimpiar
             // 
             btnLimpiar.BackColor = Color.FromArgb(245, 237, 224);
             btnLimpiar.FlatStyle = FlatStyle.Popup;
-            btnLimpiar.Location = new Point(14, 313);
+            btnLimpiar.Location = new Point(14, 404);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(253, 27);
             btnLimpiar.TabIndex = 12;
@@ -363,7 +408,7 @@
             btnEliminar.BackColor = Color.FromArgb(150, 30, 40);
             btnEliminar.FlatStyle = FlatStyle.Popup;
             btnEliminar.ForeColor = Color.White;
-            btnEliminar.Location = new Point(14, 280);
+            btnEliminar.Location = new Point(14, 371);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(253, 27);
             btnEliminar.TabIndex = 11;
@@ -375,7 +420,7 @@
             btnBuscar.BackColor = Color.FromArgb(30, 28, 26);
             btnBuscar.FlatStyle = FlatStyle.Popup;
             btnBuscar.ForeColor = Color.FromArgb(235, 215, 175);
-            btnBuscar.Location = new Point(14, 247);
+            btnBuscar.Location = new Point(14, 338);
             btnBuscar.Name = "btnBuscar";
             btnBuscar.Size = new Size(253, 27);
             btnBuscar.TabIndex = 10;
@@ -385,7 +430,7 @@
             // panel3
             // 
             panel3.BackColor = Color.FromArgb(180, 130, 45);
-            panel3.Location = new Point(14, 226);
+            panel3.Location = new Point(14, 317);
             panel3.Name = "panel3";
             panel3.Size = new Size(260, 1);
             panel3.TabIndex = 6;
@@ -395,84 +440,84 @@
             btnAgregar.BackColor = Color.FromArgb(150, 30, 40);
             btnAgregar.FlatStyle = FlatStyle.Popup;
             btnAgregar.ForeColor = Color.White;
-            btnAgregar.Location = new Point(14, 181);
+            btnAgregar.Location = new Point(14, 272);
             btnAgregar.Name = "btnAgregar";
             btnAgregar.Size = new Size(258, 31);
             btnAgregar.TabIndex = 9;
             btnAgregar.Text = "Agregar al Catálogo";
             btnAgregar.UseVisualStyleBackColor = false;
             // 
-            // textBox4
-            // 
-            textBox4.Location = new Point(92, 141);
-            textBox4.Name = "textBox4";
-            textBox4.PlaceholderText = "Cantidad...";
-            textBox4.Size = new Size(179, 27);
-            textBox4.TabIndex = 8;
-            // 
-            // textBox3
-            // 
-            textBox3.Location = new Point(92, 107);
-            textBox3.Name = "textBox3";
-            textBox3.PlaceholderText = "$0.00";
-            textBox3.Size = new Size(179, 27);
-            textBox3.TabIndex = 7;
-            // 
-            // textBox2
-            // 
-            textBox2.Location = new Point(92, 73);
-            textBox2.Name = "textBox2";
-            textBox2.PlaceholderText = "Ramo...";
-            textBox2.Size = new Size(179, 27);
-            textBox2.TabIndex = 6;
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(92, 39);
-            textBox1.Name = "textBox1";
-            textBox1.PlaceholderText = "0000...";
-            textBox1.Size = new Size(179, 27);
-            textBox1.TabIndex = 5;
-            // 
             // txtStock
             // 
-            txtStock.AutoSize = true;
-            txtStock.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtStock.Location = new Point(14, 142);
+            txtStock.Location = new Point(92, 141);
             txtStock.Name = "txtStock";
-            txtStock.Size = new Size(45, 16);
-            txtStock.TabIndex = 4;
-            txtStock.Text = "Stock:";
+            txtStock.PlaceholderText = "Cantidad...";
+            txtStock.Size = new Size(179, 27);
+            txtStock.TabIndex = 8;
             // 
             // txtPrecio
             // 
-            txtPrecio.AutoSize = true;
-            txtPrecio.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPrecio.Location = new Point(14, 112);
+            txtPrecio.Location = new Point(92, 107);
             txtPrecio.Name = "txtPrecio";
-            txtPrecio.Size = new Size(51, 16);
-            txtPrecio.TabIndex = 3;
-            txtPrecio.Text = "Precio:";
+            txtPrecio.PlaceholderText = "$0.00";
+            txtPrecio.Size = new Size(179, 27);
+            txtPrecio.TabIndex = 7;
             // 
             // txtNombre
             // 
-            txtNombre.AutoSize = true;
-            txtNombre.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtNombre.Location = new Point(14, 81);
+            txtNombre.Location = new Point(92, 73);
             txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(62, 16);
-            txtNombre.TabIndex = 2;
-            txtNombre.Text = "Nombre:";
+            txtNombre.PlaceholderText = "Ramo...";
+            txtNombre.Size = new Size(179, 27);
+            txtNombre.TabIndex = 6;
             // 
             // txtCodigo
             // 
-            txtCodigo.AutoSize = true;
-            txtCodigo.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtCodigo.Location = new Point(14, 50);
+            txtCodigo.Location = new Point(92, 39);
             txtCodigo.Name = "txtCodigo";
-            txtCodigo.Size = new Size(54, 16);
-            txtCodigo.TabIndex = 1;
-            txtCodigo.Text = "Código:";
+            txtCodigo.PlaceholderText = "0000...";
+            txtCodigo.Size = new Size(179, 27);
+            txtCodigo.TabIndex = 5;
+            // 
+            // lblStock
+            // 
+            lblStock.AutoSize = true;
+            lblStock.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblStock.Location = new Point(14, 142);
+            lblStock.Name = "lblStock";
+            lblStock.Size = new Size(45, 16);
+            lblStock.TabIndex = 4;
+            lblStock.Text = "Stock:";
+            // 
+            // lblPrecio
+            // 
+            lblPrecio.AutoSize = true;
+            lblPrecio.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPrecio.Location = new Point(14, 112);
+            lblPrecio.Name = "lblPrecio";
+            lblPrecio.Size = new Size(51, 16);
+            lblPrecio.TabIndex = 3;
+            lblPrecio.Text = "Precio:";
+            // 
+            // lblNombre
+            // 
+            lblNombre.AutoSize = true;
+            lblNombre.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblNombre.Location = new Point(14, 81);
+            lblNombre.Name = "lblNombre";
+            lblNombre.Size = new Size(62, 16);
+            lblNombre.TabIndex = 2;
+            lblNombre.Text = "Nombre:";
+            // 
+            // lblCodigo
+            // 
+            lblCodigo.AutoSize = true;
+            lblCodigo.Font = new Font("Georgia", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblCodigo.Location = new Point(14, 50);
+            lblCodigo.Name = "lblCodigo";
+            lblCodigo.Size = new Size(54, 16);
+            lblCodigo.TabIndex = 1;
+            lblCodigo.Text = "Código:";
             // 
             // label5
             // 
@@ -514,7 +559,7 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvProductos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvProductos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvProductos.Columns.AddRange(new DataGridViewColumn[] { colCodigo, colNombre, colPrecio, colStock });
+            dgvProductos.Columns.AddRange(new DataGridViewColumn[] { colCodigo, colNombre, colPrecio, colStock, colImagen });
             dgvProductos.EnableHeadersVisualStyles = false;
             dgvProductos.GridColor = Color.FromArgb(230, 222, 212);
             dgvProductos.Location = new Point(556, 122);
@@ -522,9 +567,9 @@
             dgvProductos.ReadOnly = true;
             dgvProductos.RowHeadersVisible = false;
             dgvProductos.RowHeadersWidth = 51;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(30, 28, 26);
-            dgvProductos.RowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.ForeColor = Color.FromArgb(30, 28, 26);
+            dgvProductos.RowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvProductos.Size = new Size(503, 248);
             dgvProductos.TabIndex = 8;
             // 
@@ -556,60 +601,33 @@
             colStock.Name = "colStock";
             colStock.ReadOnly = true;
             // 
-            // lblTotalProductos
+            // colImagen
             // 
-            lblTotalProductos.AutoSize = true;
-            lblTotalProductos.Location = new Point(555, 409);
-            lblTotalProductos.Name = "lblTotalProductos";
-            lblTotalProductos.Size = new Size(136, 20);
-            lblTotalProductos.TabIndex = 9;
-            lblTotalProductos.Text = "Total de Productos:";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(697, 409);
-            label7.Name = "label7";
-            label7.Size = new Size(18, 20);
-            label7.TabIndex = 10;
-            label7.Text = "0";
-            // 
-            // lblValorTotalInventario
-            // 
-            lblValorTotalInventario.AutoSize = true;
-            lblValorTotalInventario.Location = new Point(556, 446);
-            lblValorTotalInventario.Name = "lblValorTotalInventario";
-            lblValorTotalInventario.Size = new Size(178, 20);
-            lblValorTotalInventario.TabIndex = 11;
-            lblValorTotalInventario.Text = "Valor Total del Inventario:";
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(563, 469);
-            label8.Name = "label8";
-            label8.Size = new Size(49, 20);
-            label8.TabIndex = 12;
-            label8.Text = "$0.00";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.NullValue = "Null";
+            colImagen.DefaultCellStyle = dataGridViewCellStyle3;
+            colImagen.HeaderText = "Imagen";
+            colImagen.ImageLayout = DataGridViewImageCellLayout.Zoom;
+            colImagen.MinimumWidth = 6;
+            colImagen.Name = "colImagen";
+            colImagen.ReadOnly = true;
             // 
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new Point(782, 379);
+            label9.Location = new Point(579, 385);
             label9.Name = "label9";
             label9.Size = new Size(167, 20);
             label9.TabIndex = 13;
             label9.Text = "Arreglos con Stock Bajo";
             // 
-            // listBox1
+            // lstStockBajo
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(784, 420);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(275, 104);
-            listBox1.TabIndex = 14;
+            lstStockBajo.FormattingEnabled = true;
+            lstStockBajo.Location = new Point(575, 420);
+            lstStockBajo.Name = "lstStockBajo";
+            lstStockBajo.Size = new Size(484, 124);
+            lstStockBajo.TabIndex = 14;
             // 
             // FrmCatalogoDoris
             // 
@@ -617,12 +635,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 237, 224);
             ClientSize = new Size(1080, 562);
-            Controls.Add(listBox1);
+            Controls.Add(lstStockBajo);
             Controls.Add(label9);
-            Controls.Add(label8);
-            Controls.Add(lblValorTotalInventario);
-            Controls.Add(label7);
-            Controls.Add(lblTotalProductos);
             Controls.Add(dgvProductos);
             Controls.Add(label6);
             Controls.Add(panel2);
@@ -644,6 +658,7 @@
             pnlKpiValor.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picPreview).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvProductos).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -664,20 +679,20 @@
         private Panel pnlKpiTotal;
         private Panel pnlKpiStockBajo;
         private Panel pnlKpiValor;
-        private Label label2;
-        private Label label3;
-        private Label label4;
+        private Label lblTotalArreglos;
+        private Label lblStockCritico;
+        private Label lblValorCatalogo;
         private Panel panel1;
         private Panel panel2;
         private Label label5;
-        private Label txtCodigo;
-        private Label txtStock;
-        private Label txtPrecio;
-        private Label txtNombre;
-        private TextBox textBox1;
-        private TextBox textBox4;
-        private TextBox textBox3;
-        private TextBox textBox2;
+        private Label lblCodigo;
+        private Label lblStock;
+        private Label lblPrecio;
+        private Label lblNombre;
+        private TextBox txtCodigo;
+        private TextBox txtStock;
+        private TextBox txtPrecio;
+        private TextBox txtNombre;
         private Button btnAgregar;
         private Panel panel3;
         private Button btnLimpiar;
@@ -685,15 +700,16 @@
         private Button btnBuscar;
         private Label label6;
         private DataGridView dgvProductos;
+        private Label label9;
+        private ListBox lstStockBajo;
+        private PictureBox picPreview;
+        private TextBox txtRutaImagen;
+        private Label lblImagenProducto;
+        private Label label2;
         private DataGridViewTextBoxColumn colCodigo;
         private DataGridViewTextBoxColumn colNombre;
         private DataGridViewTextBoxColumn colPrecio;
         private DataGridViewTextBoxColumn colStock;
-        private Label lblTotalProductos;
-        private Label label7;
-        private Label lblValorTotalInventario;
-        private Label label8;
-        private Label label9;
-        private ListBox listBox1;
+        private DataGridViewImageColumn colImagen;
     }
 }

@@ -38,9 +38,9 @@
             btnNavInicio = new Button();
             picLogo = new PictureBox();
             lblTitulo = new Label();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            btnContadorMostrando = new Button();
+            btnTotal = new Button();
+            btnCarrito = new Button();
             panel1 = new Panel();
             textBox1 = new TextBox();
             label1 = new Label();
@@ -51,8 +51,17 @@
             button8 = new Button();
             button9 = new Button();
             label2 = new Label();
+            button10 = new Button();
+            button11 = new Button();
+            button12 = new Button();
+            button13 = new Button();
+            button14 = new Button();
+            button15 = new Button();
+            pictureBox1 = new PictureBox();
+            flpCatalogo = new FlowLayoutPanel();
             pnlSideBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlSideBar
@@ -194,51 +203,52 @@
             // lblTitulo
             // 
             lblTitulo.AutoSize = true;
-            lblTitulo.Font = new Font("Georgia", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitulo.Font = new Font("Georgia", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitulo.ForeColor = Color.FromArgb(30, 28, 26);
             lblTitulo.Location = new Point(235, 24);
             lblTitulo.Name = "lblTitulo";
-            lblTitulo.Size = new Size(431, 24);
+            lblTitulo.Size = new Size(376, 20);
             lblTitulo.TabIndex = 3;
             lblTitulo.Text = "CasaFiore - Catálogo de Arreglos Florales";
+            lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // button1
+            // btnContadorMostrando
             // 
-            button1.BackColor = Color.FromArgb(244, 217, 216);
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.Location = new Point(762, 16);
-            button1.Name = "button1";
-            button1.Size = new Size(247, 32);
-            button1.TabIndex = 4;
-            button1.Text = "Carrito: 0 artículos";
-            button1.UseVisualStyleBackColor = false;
+            btnContadorMostrando.BackColor = Color.FromArgb(244, 217, 216);
+            btnContadorMostrando.FlatStyle = FlatStyle.Flat;
+            btnContadorMostrando.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnContadorMostrando.Location = new Point(762, 16);
+            btnContadorMostrando.Name = "btnContadorMostrando";
+            btnContadorMostrando.Size = new Size(247, 32);
+            btnContadorMostrando.TabIndex = 4;
+            btnContadorMostrando.Text = "Carrito: 0 artículos";
+            btnContadorMostrando.UseVisualStyleBackColor = false;
             // 
-            // button2
+            // btnTotal
             // 
-            button2.BackColor = Color.FromArgb(244, 217, 216);
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.Location = new Point(1024, 16);
-            button2.Name = "button2";
-            button2.Size = new Size(247, 32);
-            button2.TabIndex = 5;
-            button2.Text = "Total: $0.00";
-            button2.UseVisualStyleBackColor = false;
+            btnTotal.BackColor = Color.FromArgb(244, 217, 216);
+            btnTotal.FlatStyle = FlatStyle.Flat;
+            btnTotal.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnTotal.Location = new Point(1024, 16);
+            btnTotal.Name = "btnTotal";
+            btnTotal.Size = new Size(247, 32);
+            btnTotal.TabIndex = 5;
+            btnTotal.Text = "Total: $0.00";
+            btnTotal.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnCarrito
             // 
-            button3.BackColor = Color.FromArgb(244, 217, 216);
-            button3.FlatStyle = FlatStyle.Flat;
-            button3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.Image = Properties.Resources.add_to_cart__1_1;
-            button3.Location = new Point(1286, 16);
-            button3.Name = "button3";
-            button3.Size = new Size(247, 32);
-            button3.TabIndex = 6;
-            button3.Text = "Ver carrito";
-            button3.TextImageRelation = TextImageRelation.TextBeforeImage;
-            button3.UseVisualStyleBackColor = false;
+            btnCarrito.BackColor = Color.FromArgb(244, 217, 216);
+            btnCarrito.FlatStyle = FlatStyle.Flat;
+            btnCarrito.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCarrito.Image = Properties.Resources.add_to_cart__1_1;
+            btnCarrito.Location = new Point(1286, 16);
+            btnCarrito.Name = "btnCarrito";
+            btnCarrito.Size = new Size(247, 32);
+            btnCarrito.TabIndex = 6;
+            btnCarrito.Text = "Ver carrito";
+            btnCarrito.TextImageRelation = TextImageRelation.TextBeforeImage;
+            btnCarrito.UseVisualStyleBackColor = false;
             // 
             // panel1
             // 
@@ -282,7 +292,7 @@
             // 
             // button5
             // 
-            button5.BackColor = Color.FromArgb(244, 217, 216);
+            button5.BackColor = Color.Transparent;
             button5.FlatStyle = FlatStyle.Flat;
             button5.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
             button5.ForeColor = Color.FromArgb(138, 34, 48);
@@ -295,11 +305,11 @@
             // 
             // button6
             // 
-            button6.BackColor = Color.FromArgb(244, 217, 216);
+            button6.BackColor = Color.Transparent;
             button6.FlatStyle = FlatStyle.Flat;
             button6.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
             button6.ForeColor = Color.FromArgb(138, 34, 48);
-            button6.Location = new Point(924, 77);
+            button6.Location = new Point(924, 76);
             button6.Name = "button6";
             button6.Size = new Size(77, 29);
             button6.TabIndex = 12;
@@ -308,7 +318,7 @@
             // 
             // button7
             // 
-            button7.BackColor = Color.FromArgb(244, 217, 216);
+            button7.BackColor = Color.Transparent;
             button7.FlatStyle = FlatStyle.Flat;
             button7.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
             button7.ForeColor = Color.FromArgb(138, 34, 48);
@@ -321,7 +331,7 @@
             // 
             // button8
             // 
-            button8.BackColor = Color.FromArgb(244, 217, 216);
+            button8.BackColor = Color.Transparent;
             button8.FlatStyle = FlatStyle.Flat;
             button8.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
             button8.ForeColor = Color.FromArgb(138, 34, 48);
@@ -334,7 +344,7 @@
             // 
             // button9
             // 
-            button9.BackColor = Color.FromArgb(244, 217, 216);
+            button9.BackColor = Color.Transparent;
             button9.FlatStyle = FlatStyle.Flat;
             button9.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
             button9.ForeColor = Color.FromArgb(138, 34, 48);
@@ -355,31 +365,140 @@
             label2.TabIndex = 16;
             label2.Text = "Ordenar por:";
             // 
+            // button10
+            // 
+            button10.BackColor = Color.FromArgb(244, 217, 216);
+            button10.FlatStyle = FlatStyle.Flat;
+            button10.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
+            button10.ForeColor = Color.FromArgb(138, 34, 48);
+            button10.Location = new Point(1174, 77);
+            button10.Name = "button10";
+            button10.Size = new Size(116, 29);
+            button10.TabIndex = 10;
+            button10.Text = "Destacados";
+            button10.UseVisualStyleBackColor = false;
+            // 
+            // button11
+            // 
+            button11.BackColor = Color.FromArgb(244, 217, 216);
+            button11.FlatStyle = FlatStyle.Flat;
+            button11.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
+            button11.ForeColor = Color.FromArgb(138, 34, 48);
+            button11.Location = new Point(1841, 79);
+            button11.Name = "button11";
+            button11.Size = new Size(77, 29);
+            button11.TabIndex = 10;
+            button11.Text = "Todos";
+            button11.UseVisualStyleBackColor = false;
+            // 
+            // button12
+            // 
+            button12.BackColor = Color.Transparent;
+            button12.FlatStyle = FlatStyle.Flat;
+            button12.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
+            button12.ForeColor = Color.FromArgb(138, 34, 48);
+            button12.Image = Properties.Resources.down_arrow1;
+            button12.Location = new Point(1298, 77);
+            button12.Name = "button12";
+            button12.Size = new Size(116, 29);
+            button12.TabIndex = 15;
+            button12.Text = "Menor precio";
+            button12.TextImageRelation = TextImageRelation.TextBeforeImage;
+            button12.UseVisualStyleBackColor = false;
+            // 
+            // button13
+            // 
+            button13.BackColor = Color.FromArgb(244, 217, 216);
+            button13.FlatStyle = FlatStyle.Flat;
+            button13.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
+            button13.ForeColor = Color.FromArgb(138, 34, 48);
+            button13.Location = new Point(2512, 81);
+            button13.Name = "button13";
+            button13.Size = new Size(77, 29);
+            button13.TabIndex = 10;
+            button13.Text = "Todos";
+            button13.UseVisualStyleBackColor = false;
+            // 
+            // button14
+            // 
+            button14.BackColor = Color.Transparent;
+            button14.FlatStyle = FlatStyle.Flat;
+            button14.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
+            button14.ForeColor = Color.FromArgb(138, 34, 48);
+            button14.Image = Properties.Resources.down_arrow;
+            button14.Location = new Point(1422, 77);
+            button14.Name = "button14";
+            button14.Size = new Size(116, 29);
+            button14.TabIndex = 11;
+            button14.Text = "Mayor precio";
+            button14.TextImageRelation = TextImageRelation.TextBeforeImage;
+            button14.UseVisualStyleBackColor = false;
+            // 
+            // button15
+            // 
+            button15.BackColor = Color.Transparent;
+            button15.FlatStyle = FlatStyle.Flat;
+            button15.Font = new Font("Segoe UI", 6F, FontStyle.Bold);
+            button15.ForeColor = Color.FromArgb(138, 34, 48);
+            button15.Location = new Point(1938, 80);
+            button15.Name = "button15";
+            button15.Size = new Size(77, 29);
+            button15.TabIndex = 15;
+            button15.Text = "Ramos";
+            button15.UseVisualStyleBackColor = false;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.rosa1;
+            pictureBox1.Location = new Point(614, 14);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(126, 43);
+            pictureBox1.TabIndex = 17;
+            pictureBox1.TabStop = false;
+            // 
+            // flpCatalogo
+            // 
+            flpCatalogo.AutoScroll = true;
+            flpCatalogo.BackColor = Color.Transparent;
+            flpCatalogo.Location = new Point(235, 115);
+            flpCatalogo.Name = "flpCatalogo";
+            flpCatalogo.Size = new Size(1301, 409);
+            flpCatalogo.TabIndex = 18;
+            // 
             // CatalogoclienteDoris
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 237, 224);
             ClientSize = new Size(1587, 537);
+            Controls.Add(flpCatalogo);
+            Controls.Add(pictureBox1);
             Controls.Add(label2);
+            Controls.Add(button15);
+            Controls.Add(button12);
             Controls.Add(button9);
             Controls.Add(button8);
             Controls.Add(button7);
             Controls.Add(button6);
+            Controls.Add(button14);
             Controls.Add(button5);
+            Controls.Add(button13);
+            Controls.Add(button11);
+            Controls.Add(button10);
             Controls.Add(button4);
             Controls.Add(label1);
             Controls.Add(textBox1);
             Controls.Add(panel1);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(btnCarrito);
+            Controls.Add(btnTotal);
+            Controls.Add(btnContadorMostrando);
             Controls.Add(lblTitulo);
             Controls.Add(pnlSideBar);
             Name = "CatalogoclienteDoris";
             Text = "CatalogoclienteDoris";
             pnlSideBar.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -395,9 +514,9 @@
         private Button btnNavInicio;
         private PictureBox picLogo;
         private Label lblTitulo;
-        private Button button1;
-        private Button button2;
-        private Button button3;
+        private Button btnContadorMostrando;
+        private Button btnTotal;
+        private Button btnCarrito;
         private Panel panel1;
         private TextBox textBox1;
         private Label label1;
@@ -408,5 +527,13 @@
         private Button button8;
         private Button button9;
         private Label label2;
+        private Button button10;
+        private Button button11;
+        private Button button12;
+        private Button button13;
+        private Button button14;
+        private Button button15;
+        private PictureBox pictureBox1;
+        private FlowLayoutPanel flpCatalogo;
     }
 }

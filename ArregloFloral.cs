@@ -1,22 +1,22 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CasaFiore
 {
-    internal class ArregloFloral
+    public class ArregloFloral
     {
         private string codigo = "";
         private string nombre = "";
         private double precio;
         private int stock;
+        private string rutaImagen = "";
 
-        public ArregloFloral(string codigo, string nombre, double precio, int stock)
+        public ArregloFloral(string codigo, string nombre, double precio, int stock, string rutaImagen = "")
         {
             Codigo = codigo;
             Nombre = nombre;
             Precio = precio;
             Stock = stock;
+            RutaImagen = rutaImagen;
         }
 
         public string Codigo
@@ -29,11 +29,11 @@ namespace CasaFiore
                 codigo = value;
             }
         }
-            
+
         public string Nombre
         {
             get { return nombre; }
-            set 
+            set
             {
                 if (string.IsNullOrWhiteSpace(value))
                     throw new ArgumentException("El nombre del arreglo no puede estar vacio.");
@@ -63,18 +63,25 @@ namespace CasaFiore
             }
         }
 
+        public string RutaImagen
+        {
+            get { return rutaImagen; }
+            set { rutaImagen = value ?? ""; }
+        }
+
         public double CalcularValorTotal()
         {
             return precio * stock;
         }
+
         public override string ToString()
         {
             return $"{codigo} - {nombre} (Stock disponible: {stock})";
         }
+
         public bool EsStockBajo()
         {
             return stock <= 5;
         }
-
     }
 }

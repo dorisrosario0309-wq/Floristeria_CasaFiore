@@ -1,11 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 
 namespace CasaFiore
 {
-    internal class CatalogoFloral
+    public class CatalogoFloral
     {
+        // Instancia única compartida entre FrmCatalogoDoris y CatalogoclienteDoris
+        public static CatalogoFloral Instancia { get; } = new CatalogoFloral();
+
         private List<ArregloFloral> listaArreglos = new List<ArregloFloral>();
 
         public CatalogoFloral()
@@ -58,6 +61,5 @@ namespace CasaFiore
         {
             return listaArreglos.Where(a => a.EsStockBajo()).ToList();
         }
-
     }
 }
